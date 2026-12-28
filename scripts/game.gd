@@ -39,6 +39,14 @@ func _build_world() -> void:
 	sun.shadow_enabled = true
 	add_child(sun)
 
+	var ground_body := StaticBody3D.new()
+	ground_body.position = Vector3(0, -0.55, -8)
+	add_child(ground_body)
+	var ground_shape := CollisionShape3D.new()
+	var ground_box := BoxShape3D.new()
+	ground_box.size = Vector3(70, 1, 70)
+	ground_shape.shape = ground_box
+	ground_body.add_child(ground_shape)
 	var ground := _box(Vector3(0, -0.55, -8), Vector3(70, 1, 70), Color(0.22, 0.29, 0.24), true)
 	ground.name = "Ground"
 
@@ -102,6 +110,13 @@ func _build_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "GiantCreature"
 	add_child(player)
+	var hitbox := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.62
+	capsule.height = 2.9
+	hitbox.shape = capsule
+	hitbox.position.y = 1.45
+	player.add_child(hitbox)
 	var body := _sphere(Vector3(0, 1.45, 0), Vector3(0.82,1.18,0.58), Color(0.58,0.30,0.39), player)
 	var belly := _sphere(Vector3(0, 1.38, -0.34), Vector3(0.58,0.78,0.25), Color(0.83,0.55,0.58), player)
 	var head := _sphere(Vector3(0, 2.65, -0.02), Vector3(0.92,0.78,0.76), Color(0.66,0.38,0.47), player)
